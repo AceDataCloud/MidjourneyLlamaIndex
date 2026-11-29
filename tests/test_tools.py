@@ -89,3 +89,17 @@ def test_partial_preview_stays_pending(spec, respx_mock):
     assert endpoint.call_count == 1
     with pytest.raises(ValueError, match="V8.1"):
         spec.midjourney_generate_image("A lake", version="8.1", mode="turbo")
+
+
+async def test_native_tool_schemas():
+    tool_spec = MidjourneyToolSpec(api_token="fixture-application-key")
+    try:
+        tools = tool_spec.to_tool_list()
+        assert len(tools) == len(tool_spec.spec_functions)
+        for tool in tools:
+            schema = tool.metadata.get_parameters_dict()
+            assert schema["properties"]
+            assert not ({"api_token", "api_key", "token"} & schema["properties"].keys())
+    finally:
+        tool_spec.close()
+        await tool_spec.aclose()

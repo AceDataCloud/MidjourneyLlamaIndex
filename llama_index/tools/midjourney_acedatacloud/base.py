@@ -1,7 +1,5 @@
 """Midjourney native LlamaIndex tools."""
 
-from __future__ import annotations
-
 import os
 from typing import Any, Literal
 from urllib.parse import urlsplit
