@@ -21,4 +21,4 @@ spec.close()
 The request can consume credits. Save the returned `task_id` and call `midjourney_get_task` with that ID. Read URLs after the task succeeds. Check application history if the submission outcome is uncertain.
 The corresponding `acall` methods support async LlamaIndex agents. Close the async client with `await spec.aclose()`.
 
-[API guide](https://docs.acedata.cloud/en/guides/midjourney/midjourney_imagine) · [Offline consumer example](examples/offline.py)
+[API guide](https://platform.acedata.cloud/documents/midjourney-imagine) · [Offline consumer example](examples/offline.py)
