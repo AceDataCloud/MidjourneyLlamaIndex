@@ -18,10 +18,6 @@ jobs:
       - run: ruff check . && ruff format --check .
       - run: pytest
       - run: python -m build && twine check dist/*
-      - uses: actions/upload-artifact@v7
-        with:
-          name: midjourney-llamaindex-${{ matrix.python }}
-          path: dist/*
       - name: Install the wheel as a consumer
         run: |
           python -m venv /tmp/tool-consumer

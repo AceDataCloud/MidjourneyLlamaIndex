@@ -2,8 +2,7 @@
 
 Submit a Midjourney Imagine text-to-image job and retrieve the finished image URLs. [简体中文](readme/README_zh_Hans.md)
 
-Install this package from the checked-out source with `python -m pip install .`.
-The [releases page](https://github.com/AceDataCloud/MidjourneyLlamaIndex/releases) hosts built distributions when available.
+This is a private preview for accounts with Midjourney access. Install from the checked-out source with `python -m pip install .`.
 
 Copy your application API key from the [Applications console](https://platform.acedata.cloud/console/applications).
 Set `ACEDATACLOUD_API_TOKEN` and allow /midjourney/imagine and /midjourney/tasks if the key restricts **Allowed APIs**.
