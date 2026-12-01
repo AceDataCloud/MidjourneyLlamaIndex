@@ -91,6 +91,21 @@ def test_partial_preview_stays_pending(spec, respx_mock):
         spec.midjourney_generate_image("A lake", version="8.1", mode="turbo")
 
 
+def test_unfinished_record_with_complete_preview_stays_pending(spec, respx_mock):
+    row = {"id": TASK, "finished_at": None, "response": {"state": "succeeded", "image_url": URL}}
+    endpoint = respx_mock.post(BASE_URL + RETRIEVE).mock(return_value=httpx.Response(200, json=row))
+    assert spec.midjourney_get_task(TASK) == {"task_id": TASK, "status": "pending", "media_urls": []}
+    assert endpoint.call_count == 1
+
+
+def test_service_access_denial_is_returned_without_retry(spec, respx_mock):
+    endpoint = respx_mock.post(BASE_URL + SUBMIT).mock(return_value=httpx.Response(403, json={"error": "denied"}))
+    with pytest.raises(httpx.HTTPStatusError) as raised:
+        spec.midjourney_generate_image("A lake", version="8.1")
+    assert raised.value.response.status_code == 403
+    assert endpoint.call_count == 1
+
+
 async def test_native_tool_schemas():
     tool_spec = MidjourneyToolSpec(api_token="fixture-application-key")
     try:

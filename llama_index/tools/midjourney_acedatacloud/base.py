@@ -68,6 +68,8 @@ def _task_result(task_id: str, record: dict[str, Any]) -> dict[str, Any]:
     trace_id = record.get("trace_id") or response.get("trace_id")
     if trace_id:
         result["trace_id"] = trace_id
+    if "finished_at" in record and record["finished_at"] is None:
+        return result
     states = _states(record) | _states(response)
     error = record.get("error") or response.get("error")
     if states & _FAILED or error or response.get("success") is False:
